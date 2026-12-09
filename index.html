@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Our Indie Mixtape</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bungee&family=Caveat:wght@600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Fondo animado y efectos -->
+  <canvas id="bgCanvas"></canvas>
+  <canvas id="fxCanvas"></canvas>
+  <div class="scanlines"></div>
+
+  <main class="app">
+    <header class="header">
+      <p class="kicker">★ SIDE A · MIXTAPE N°01 ★</p>
+      <h1 class="title">THE STROKES <span class="amp">&amp;</span> AM</h1>
+      <p class="subtitle">// A R C A D E //</p>
+    </header>
+
+    <!-- Panel de datos -->
+    <section class="hud">
+      <div class="hud-block">
+        <span class="hud-label">Vidas</span>
+        <div id="lives" class="lives"></div>
+      </div>
+      <div class="hud-block hud-center">
+        <span class="hud-label">Recuerdos <b id="score">0</b>/<b id="total">3</b></span>
+        <div id="slots" class="slots"></div>
+      </div>
+      <div class="hud-block">
+        <span class="hud-label">Puntos</span>
+        <b id="points" class="points">0</b>
+      </div>
+    </section>
+
+    <!-- Pantalla del juego dentro de un marco tipo casetera -->
+    <div class="stage">
+      <span class="screw tl"></span><span class="screw tr"></span>
+      <span class="screw bl"></span><span class="screw br"></span>
+      <canvas id="gameCanvas" width="400" height="560"></canvas>
+    </div>
+
+    <p class="controls">⬅️ ➡️ o A / D &nbsp;·&nbsp; en el celular arrastra el dedo</p>
+    <button id="music-btn" class="music-btn">🎵 Música</button>
+  </main>
+
+  <!-- Pantalla de inicio -->
+  <div id="start-modal" class="modal">
+    <div class="panel start-box">
+      <div class="vinyl-disc"></div>
+      <p class="kicker" id="hello">Para mi persona favorita</p>
+      <h2>PRESS START</h2>
+      <p class="lead">Atrapa los vinilos dorados para desbloquear nuestros recuerdos. Cuidado con los discos rotos.</p>
+      <ul class="legend">
+        <li><span class="lg gold">💿</span> Vinilo dorado: un recuerdo</li>
+        <li><span class="lg">♪</span> Nota: suma puntos</li>
+        <li><span class="lg rose">♥</span> Corazón: te da una vida</li>
+        <li><span class="lg red">💔</span> Disco roto: te quita una vida</li>
+      </ul>
+      <button id="start-btn" class="big-btn">▶ EMPEZAR</button>
+    </div>
+  </div>
+
+  <!-- Tarjeta de recuerdo desbloqueado -->
+  <div id="card-modal" class="modal hidden">
+    <p class="unlock">✦ RECUERDO DESBLOQUEADO ✦</p>
+    <div class="card-container" id="flip-card">
+      <div class="card-inner">
+        <!-- Frente: portada de álbum -->
+        <div class="card-front">
+          <div class="cover-top"><span>RECUERDO</span><b id="card-num">01</b></div>
+          <div class="vinyl-disc"></div>
+          <h2 id="card-song">Canción</h2>
+          <p id="card-artist" class="artist">Artista</p>
+          <p class="tap-hint">Toca la tarjeta para voltearla ↻</p>
+        </div>
+        <!-- Reverso: polaroid con foto y mensaje -->
+        <div class="card-back">
+          <div class="polaroid">
+            <span class="tape"></span>
+            <div class="photo">
+              <img id="card-img" alt="Nosotros">
+              <span id="photo-missing" class="photo-missing"></span>
+            </div>
+            <p id="card-msg" class="handwritten">Aquí va tu mensaje...</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <button id="continue-btn" class="big-btn">Seguir jugando ▶</button>
+  </div>
+
+  <!-- Disco rayado -->
+  <div id="over-modal" class="modal hidden">
+    <div class="panel">
+      <div class="vinyl-disc cracked"></div>
+      <h2>SE RAYÓ EL DISCO 💔</h2>
+      <p class="lead">Tranquilo, tus recuerdos desbloqueados se quedan guardados. Inténtalo otra vez.</p>
+      <button id="retry-btn" class="big-btn">Intentar otra vez ↻</button>
+    </div>
+  </div>
+
+  <!-- Victoria -->
+  <div id="win-modal" class="modal hidden">
+    <div class="panel win-box">
+      <div class="vinyl-disc"></div>
+      <h2>¡MIX DESBLOQUEADO! 🎧</h2>
+      <p class="lead">Atrapaste todos nuestros recuerdos. Hice esta playlist pensando en ti y en nuestras canciones favoritas.</p>
+      <ol id="tracklist" class="tracklist"></ol>
+      <a id="playlist-link" href="https://open.spotify.com/playlist/6sdZeohPVx6hs1fOf9igFi?si=ba1bb1e080854d6e&pt=37b7c088290cd42f2fd8911459aea0d6" target="_blank" rel="noopener noreferrer" class="playlist-btn">
+        💚 Escuchar nuestra Playlist
+      </a>
+      <button id="restart-btn">Volver a jugar ↻</button>
+    </div>
+  </div>
+
+  <!-- Música de fondo: pon tu mp3 en assets/cancion.mp3 -->
+  <audio id="bg-music" loop preload="auto">
+    <source src="assets/cancion.mp3" type="audio/mpeg">
+  </audio>
+
+  <script src="script.js"></script>
+</body>
+</html>
